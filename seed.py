@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parent
 BACKEND = ROOT.parent / "Flexdesk-backend"
 load_dotenv(BACKEND / ".env")
 
-from migrate import PSYCOPG_URL
+from migrate import postgres_database_url
 
 
 def seed_catalog(dry_run: bool = False) -> None:
@@ -17,7 +17,10 @@ def seed_catalog(dry_run: bool = False) -> None:
         return
 
     sql = (ROOT / "seed" / "locations.sql").read_text(encoding="utf-8")
-    with psycopg.connect(PSYCOPG_URL) as connection:
+    database_url = postgres_database_url().set(
+        drivername="postgresql"
+    ).render_as_string(hide_password=False)
+    with psycopg.connect(database_url) as connection:
         connection.execute(sql)
         connection.commit()
     print("FLEXDESK location catalog seed completed.")

@@ -24,9 +24,9 @@ Use the backend Python environment and database URL from `Flexdesk-backend/.env`
 
 ```powershell
 Set-Location ..\Flexdesk-backend
-.\.venv311\Scripts\python.exe ..\Flexdesk-DB\migrate.py
-.\.venv311\Scripts\python.exe -m alembic -c .\alembic.ini upgrade head
-.\.venv311\Scripts\python.exe -m alembic -c ..\Flexdesk-DB\alembic.ini upgrade head
+.\.venv\Scripts\python.exe ..\Flexdesk-DB\migrate.py
+.\.venv\Scripts\python.exe -m alembic -c .\alembic.ini upgrade head
+.\.venv\Scripts\python.exe -m alembic -c ..\Flexdesk-DB\alembic.ini upgrade head
 ```
 
 The database migration is repeatable: `migrate.py` records each legacy SQL file, and Alembic records the schema revision in `alembic_version`. Enum conversion fails rather than silently discarding values that do not belong to the declared type.
@@ -37,13 +37,13 @@ After migrations, seed the canonical locations. The inserts are idempotent and d
 
 ```powershell
 Set-Location ..\Flexdesk-backend
-.\.venv311\Scripts\python.exe ..\Flexdesk-DB\seed.py
+.\.venv\Scripts\python.exe ..\Flexdesk-DB\seed.py
 ```
 
 Preview the seed command without connecting to or modifying the database:
 
 ```powershell
-.\.venv311\Scripts\python.exe ..\Flexdesk-DB\seed.py --dry-run
+.\.venv\Scripts\python.exe ..\Flexdesk-DB\seed.py --dry-run
 ```
 
 ## SQL checks
