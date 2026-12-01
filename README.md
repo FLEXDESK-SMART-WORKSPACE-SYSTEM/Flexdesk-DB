@@ -4,15 +4,17 @@ PostgreSQL schema, versioned migrations, repeatable location seed data, and SQL 
 
 ## Schema
 
+The canonical 24-location office catalog and generated workspaces are prototype seed data. This schema does not integrate a building-management/occupancy feed; booking records are reservation records, not evidence of physical occupancy.
+
 `models.py` is the SQLAlchemy representation of the relational schema. `alembic/versions` is the versioned migration history; the migrations create PostgreSQL enum types and enforce the table, foreign-key, uniqueness, and check constraints. The existing SQL files under `migrations/` are retained as the legacy bootstrap and are applied once by `migrate.py`.
 
 The core relations are:
 
 - `users` — employee account, hashed password, optional department, and access role.
 - `locations` → `floors` → `bays` → `workspaces` — office hierarchy and inventory.
-- `bookings` — employee, workspace, date, time window, and booking status.
+- `bookings` — employee, workspace, date, time window, lunch/snacks add-ons, and booking status.
 - `preferences` — one preference row per employee.
-- `login_history` — login, logout, failed-login, and password-reset audit events.
+- `login_history` — login, logout, failed-login, password-reset, and password-change audit events.
 
 PostgreSQL enum types restrict account roles, bay/workspace types, workspace and booking statuses, and login events. Foreign keys, unique keys, positive-capacity/floor checks, and valid booking time windows protect relational integrity. Existing account identifiers and authentication behavior are preserved; no additional login identifier is introduced.
 

@@ -60,6 +60,7 @@ class LoginEvent(str, Enum):
     LOGOUT = "logout"
     FAILED_LOGIN = "failed_login"
     PASSWORD_RESET = "password_reset"
+    PASSWORD_CHANGE = "password_change"
 
 
 def enum_column(enum_class: type[Enum], name: str) -> SqlEnum:
@@ -198,6 +199,8 @@ class Booking(Base):
     booking_date: Mapped[date] = mapped_column(Date, nullable=False)
     start_time: Mapped[time] = mapped_column(Time, nullable=False)
     end_time: Mapped[time] = mapped_column(Time, nullable=False)
+    lunch: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default="false")
+    snacks: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default="false")
     status: Mapped[BookingStatus] = mapped_column(
         enum_column(BookingStatus, "flexdesk_booking_status"),
         nullable=False,

@@ -54,6 +54,8 @@ CREATE TABLE IF NOT EXISTS bookings (
     booking_date DATE NOT NULL,
     start_time TIME NOT NULL,
     end_time TIME NOT NULL,
+    lunch BOOLEAN NOT NULL DEFAULT FALSE,
+    snacks BOOLEAN NOT NULL DEFAULT FALSE,
     status VARCHAR(30) NOT NULL DEFAULT 'confirmed',
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT uq_booking_window UNIQUE (workspace_id, booking_date, start_time, end_time)
